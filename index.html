@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventaris & Peminjaman Alat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Inventaris & Peminjaman Alat</h1>
+      <p>Sistem pencatatan stok dan peminjaman alat praktik</p>
+    </header>
+
+    <!-- Ringkasan Statistik -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span>Total Jenis Alat</span>
+        <strong id="stat-total">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Total Unit Dipinjam</span>
+        <strong id="stat-borrowed">0</strong>
+      </div>
+    </div>
+
+    <!-- Form Tambah Alat Baru -->
+    <section class="card">
+      <h2>1. Tambah Stok Alat</h2>
+      <form id="tool-form" class="form-row">
+        <input type="text" id="tool-name" placeholder="Nama alat (cth: Multimeter)" required />
+        <input type="number" id="tool-stock" placeholder="Stok" min="1" required />
+        <button type="submit" class="btn-primary">Simpan</button>
+      </form>
+    </section>
+
+    <!-- Form Peminjaman Alat -->
+    <section class="card">
+      <h2>2. Catat Peminjaman</h2>
+      <form id="borrow-form" class="form-grid">
+        <select id="borrow-tool-select" required>
+          <option value="">-- Pilih Alat --</option>
+        </select>
+        <input type="number" id="borrow-qty" placeholder="Jumlah" min="1" value="1" required style="max-width: 100px;" />
+        <input type="text" id="borrower-name" placeholder="Nama Peminjam & Kelas" required />
+        <button type="submit" class="btn-secondary">Pinjamkan</button>
+      </form>
+    </section>
+
+    <!-- Daftar Stok Alat -->
+    <section class="card">
+      <h2>Daftar Stok Alat</h2>
+      <ul id="tool-list"></ul>
+    </section>
+
+    <!-- Daftar Peminjaman Aktif -->
+    <section class="card">
+      <h2>Sedang Dipinjam</h2>
+      <ul id="borrow-list"></ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
